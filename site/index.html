@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>深聘 — 夜班档案室</title>
+  <meta name="description" content="一间夜里还在找人的屋子。东西本身就是导航。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-label="夜班档案室。桌上的监视器、名片盒、档案和印章可以点开。"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
+
+  <header class="hud top">
+    <button class="name" id="home" type="button">深聘<small>NIGHT DESK</small></button>
+    <nav class="menu" aria-label="房间">
+      <a href="#night" data-id="night">夜班</a>
+      <a href="#memory" data-id="memory">记忆</a>
+      <a href="#channels" data-id="channels">渠道</a>
+      <a href="#join" data-id="join">入职</a>
+    </nav>
+  </header>
+
+  <h1 class="sr">深聘</h1>
+  <p class="sr">一间夜里还在找人的屋子。监视器、名片盒、档案和印章，每样东西打开一页。</p>
+
+  <section class="panel" id="panel" hidden aria-labelledby="p-title">
+    <header>
+      <div>
+        <div class="ch" id="p-ch">CH 01</div>
+        <h2 id="p-title">这张桌子</h2>
+      </div>
+      <button class="close" id="p-close" type="button">合上</button>
+    </header>
+    <div class="body" id="p-body"></div>
+    <div class="seal" aria-hidden="true">入</div>
+  </section>
+
+  <footer class="hud ctl">
+    <div class="hint" id="hint">1 监视器 · 2 名片盒 · 3 档案 · 4 印章 · Z 靠近屏幕 · L 台灯</div>
+    <div class="btns">
+      <button type="button" id="online">在线</button>
+      <button type="button" id="lamp" aria-pressed="true">台灯 开</button>
+      <button type="button" id="sound" aria-pressed="false">声音 关</button>
+    </div>
+  </footer>
+
+  <div id="tip" hidden></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+
+  <div id="boot" role="status">
+    <div>
+      <p>夜班档案室</p>
+      <p class="sub" id="boot-sub">正在开灯</p>
+    </div>
+  </div>
+
+  <nav class="fallback" id="fallback" hidden>
+    <h1>深聘</h1>
+    <p>这间屋子需要 WebGL。字还在：</p>
+    <ul>
+      <li><a href="#night">夜班</a> — 它要的是入职，不是触达数字。</li>
+      <li><a href="#memory">记忆</a> — 聊过的人留在名片盒里。</li>
+      <li><a href="#channels">渠道</a> — BOSS、脉脉、LinkedIn。干活的和验活的分开。</li>
+      <li><a href="#join">入职</a> — 章只盖在真正加入的人身上。</li>
+    </ul>
+  </nav>
+
+  <script>
+    addEventListener("unhandledrejection", () => {
+      const sub = document.getElementById("boot-sub");
+      if (sub) sub.textContent = "灯没能打开。需要能加载 WebGL 和 three.js。";
+    });
+  </script>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>
